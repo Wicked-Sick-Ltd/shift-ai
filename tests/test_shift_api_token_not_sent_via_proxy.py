@@ -189,6 +189,7 @@ class RecordingProxy:
             return
         client.sendall(b"HTTP/1.1 200 Connection Established\r\n\r\n")
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
         context.load_cert_chain(self.cert, self.key)
         tls = context.wrap_socket(client, server_side=True)
         try:
